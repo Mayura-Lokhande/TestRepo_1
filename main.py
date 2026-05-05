@@ -39,7 +39,7 @@ def update(title, status):
     """Update task status."""
     update_task_status(ctx.obj, title, status)
     click.echo(f"Updated {title} to {status}")
-
+""" status is updated"""
 @cli.command()
 @click.argument('query')
 def search(query):
