@@ -12,3 +12,4 @@ def assign_task(manager, title, user):
 
 def get_my_tasks(manager, user):
     return [t.to_dict() for t in manager.tasks if t.assignee == user]
+print("Script is running")
