@@ -29,10 +29,9 @@ class TaskManager:
         self.tasks = []
 
     def load_tasks(self):
-        if os.path.exists(DATA_FILE):
-            with open(DATA_FILE, 'r') as f:
-                data = json.load(f)
-                self.tasks = [Task(**t) for t in data]
+        with open(DATA_FILE, 'r') as f:
+            data = json.load(f)
+            self.tasks = [Task(**t) for t in data]
 
     def save_tasks(self):
         data = [t.to_dict() for t in self.tasks]
@@ -52,3 +51,8 @@ class TaskManager:
             if t.title.lower() == title.lower():
                 return t
         return None
+
+    def update_task(self, task_data):
+        task = Task(**task_data)
+        self.tasks.append(task)
+        self.save_tasks()
